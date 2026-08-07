@@ -1,9 +1,5 @@
 import Title from "./Title";
-import { cn } from "@/lib/utils";
 import { DirectionAwareHover } from "@/components/ui/direction-aware-hover";
-
-const ghostBtn =
-  "inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium rounded-lg border border-white/10 text-gray-300 hover:border-white/25 hover:text-white transition-colors";
 
 const primaryBtn =
   "inline-flex items-center justify-center px-3 py-1.5 text-sm font-medium rounded-lg border border-green-500/40 bg-green-500/10 text-green-400 hover:bg-green-500/20 hover:text-green-300 transition-colors";
@@ -45,35 +41,21 @@ const mainProjects = [
       "WordPress build for a UK-based tech career academy. Career pathways, funding options, and student support — all managed through WordPress.",
     badge: null,
   },
-];
-
-const otherProjects = [
   {
-    title: "SAAS Translator Chat App",
-    link: "https://saas-chat-sigma.vercel.app/",
-    github: "https://github.com/Osaze-love/saas-chat",
-    cover: "/SaasChat.png",
-    tags: ["Next.js 14", "Stripe", "Firebase", "Next-Auth"],
+    title: "Kradle Africa",
+    link: "https://kradleafrica.com/",
+    cover: "/kradleImage.png",
+    tags: ["Next.js", "Responsive UI", "Production"],
     description:
-      "Chat app translating 10+ languages. Subscription-gated features with Stripe, Firebase, and Next-Auth.",
-  },
-  {
-    title: "Dropbox Clone",
-    link: "https://dropbox-clone-ul32.vercel.app/",
-    github: "https://github.com/Osaze-love/dropbox-clone",
-    cover: "/Dropboxclone.png",
-    tags: ["Firebase", "Clerk", "Shadcn"],
-    description:
-      "CRUD file storage app with Firebase backend, Clerk authentication, and a modern shadcn UI.",
+      "Company website for Kradle Africa focused on responsive layout, clear information architecture, and a polished production-ready user experience.",
+    badge: null,
   },
 ];
 
 const ProjectCard = ({
   project,
-  showGithub = false,
 }: {
-  project: (typeof mainProjects)[0] | (typeof otherProjects)[0];
-  showGithub?: boolean;
+  project: (typeof mainProjects)[0];
 }) => (
   <div className="glass-card p-5 md:p-6 group hover:border-green-500/20 transition-all duration-300 hover:shadow-lg hover:shadow-green-500/5 h-full flex flex-col">
     <div className="relative overflow-hidden rounded-xl mb-4">
@@ -107,12 +89,7 @@ const ProjectCard = ({
       {project.description}
     </p>
 
-    <div className={cn("flex items-center gap-3 mt-5", showGithub ? "justify-between" : "justify-center")}>
-      {showGithub && "github" in project && project.github && (
-        <a href={project.github} target="_blank" className={ghostBtn}>
-          GitHub
-        </a>
-      )}
+    <div className="flex items-center gap-3 mt-5 justify-center">
       <a href={project.link} target="_blank" className={primaryBtn}>
         Live Site →
       </a>
@@ -123,31 +100,12 @@ const ProjectCard = ({
 const Projects = () => {
   return (
     <div id="projects" className="py-10 text-white px-1 md:px-0 relative section-glow">
-      <Title
-        number="03 — Projects"
-        text="Selected work"
-        subtitle="A curated showcase — some live projects are omitted for confidentiality."
-        className="flex flex-col items-center justify-center"
-      />
+      <Title number="03 — Projects" text="Selected work" className="flex flex-col items-center justify-center" />
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 pt-8 md:pt-12 max-w-6xl mx-auto">
         {mainProjects.map((project, index) => (
           <ProjectCard key={index} project={project} />
         ))}
-      </div>
-
-      <div className="pt-24 md:pt-32 max-w-5xl mx-auto">
-        <Title
-          number="03b — Side Projects"
-          text="Other Projects"
-          subtitle="Personal builds and experiments."
-          className="flex flex-col items-center justify-center"
-        />
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 pt-8 md:pt-12">
-          {otherProjects.map((project, index) => (
-            <ProjectCard key={index} project={project} showGithub />
-          ))}
-        </div>
       </div>
     </div>
   );

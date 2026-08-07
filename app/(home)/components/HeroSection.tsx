@@ -50,7 +50,7 @@ const HeroSection = () => {
             borderRadius="0.5rem"
             className="px-4 md:px-6 py-2 md:py-3 font-semibold"
           >
-            <a href="/OsazeLoveglobalcv.pdf" target="_blank">
+            <a href="/Lovecv.pdf" target="_blank" rel="noopener noreferrer">
               📢 View CV
             </a>
           </MovingBorderBtn>

@@ -2,9 +2,9 @@ import Title from "./Title";
 
 const highlights = [
   "3+ years professional experience",
-  "Computer Science graduate",
-  "Startup & collaborative environments",
-  "Teaching & mentoring background",
+  "5+ years web development",
+  "Startup collaboration",
+  "Performance and accessibility focused",
 ];
 
 const ProfessionalSummary = () => {
@@ -22,12 +22,43 @@ const ProfessionalSummary = () => {
           <div className="absolute bottom-0 left-0 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
 
           <p className="text-sm md:text-lg text-gray-300 leading-relaxed relative z-10">
-            I&apos;m a web developer with over three years of professional experience and five
-            years in the web development space. From university projects to a
-            Computer Science degree and beyond. I&apos;ve taught web development,
-            led frontend builds at startups, and shipped products in collaborative
-            environments across Nigeria, the UK, and the US.
+            I am a frontend developer with 3+ years of professional experience
+            (5+ years overall in web development), specializing in building
+            responsive and performant web applications using Next.js, React,
+            and TypeScript. Skilled in collaborating within startup
+            environments, implementing clean UI systems, and managing
+            production-ready projects from concept to deployment. Passionate
+            about scalable design, accessibility, and seamless user experience.
           </p>
+
+          <div className="mt-8 pt-6 border-t border-white/10 relative z-10">
+            <h3 className="text-sm md:text-base font-semibold text-white">Education</h3>
+            <p className="mt-2 text-sm md:text-base text-gray-400 leading-relaxed">
+              B.Sc. Computer Science — University of Benin, Nigeria
+              <br />
+              2nd Class Upper | Graduated: December 2023
+            </p>
+          </div>
+
+          <div className="mt-6 relative z-10">
+            <h3 className="text-sm md:text-base font-semibold text-white">Certifications</h3>
+            <p className="mt-2 text-sm md:text-base text-gray-400 leading-relaxed">
+              Pearson IT Specialist — Nuyew Tech Academy (Wales, UK)
+            </p>
+            <ul className="mt-2 space-y-1">
+              {[
+                "HTML5 Application Development",
+                "HTML & CSS",
+                "JavaScript",
+                "Python",
+              ].map((cert) => (
+                <li key={cert} className="text-sm text-gray-400 flex items-start gap-2">
+                  <span className="text-green-500 mt-1 shrink-0">▸</span>
+                  {cert}
+                </li>
+              ))}
+            </ul>
+          </div>
 
           <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 relative z-10">
             {highlights.map((item) => (
