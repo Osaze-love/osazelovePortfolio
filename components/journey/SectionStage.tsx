@@ -60,7 +60,7 @@ export function SectionStage({
       id={id}
       className={cn(
         panel
-          ? "journey-panel book-page relative shrink-0 overflow-hidden border-r border-border/30 max-md:book-page--spread max-md:w-full max-md:min-h-[100dvh] max-md:h-auto max-md:border-r-0 max-md:snap-start max-md:snap-always max-md:scroll-mt-0 h-[100dvh]"
+          ? "journey-panel book-page relative shrink-0 overflow-hidden border-r border-border/30 max-md:book-page--spread max-md:w-full max-md:min-h-[100dvh] max-md:h-auto max-md:border-r-0 h-[100dvh]"
           : "relative py-20 md:py-28",
         panel && span === 1 && "w-screen max-md:w-full",
         surfaceClass,

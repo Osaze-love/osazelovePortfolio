@@ -599,7 +599,6 @@
 
   @media (max-width: 767px) {
     .journey-book-scroll {
-      scroll-snap-type: y mandatory;
       overscroll-behavior-y: contain;
       touch-action: pan-y;
     }
