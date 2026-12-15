@@ -30,7 +30,6 @@ export const DirectionAwareHover = ({
     if (!ref.current) return;
 
     const direction = getDirection(event, ref.current);
-    console.log("direction", direction);
     switch (direction) {
       case 0:
         setDirection("top");
@@ -66,7 +65,7 @@ export const DirectionAwareHover = ({
       onMouseEnter={handleMouseEnter}
       ref={ref}
       className={cn(
-        "bg-transparent rounded-lg overflow-hidden group/card relative",
+        "bg-transparent rounded-lg overflow-hidden group/card relative min-h-[12rem]",
         className
       )}
     >
@@ -87,14 +86,15 @@ export const DirectionAwareHover = ({
             }}
           >
             <Image
-              alt="image"
+              alt=""
               className={cn(
                 "h-full w-full object-cover scale-[1.15]",
                 imageClassName
               )}
-              width="1000"
-              height="1000"
+              width={1000}
+              height={1000}
               src={imageUrl}
+              unoptimized
             />
           </motion.div>
           <motion.div

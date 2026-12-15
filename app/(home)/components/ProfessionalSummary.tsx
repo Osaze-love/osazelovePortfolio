@@ -1,78 +1,98 @@
-import Title from "./Title";
+"use client";
+
+import { ChapterHeader } from "@/components/journey/ChapterHeader";
+import { GameButton } from "@/components/journey/GameButton";
+import { SceneSpotlightCard } from "@/components/journey/SceneSpotlightCard";
+import { SectionStage } from "@/components/journey/SectionStage";
+import { SCENE_STUDY_GIF_SRC } from "@/lib/character-assets";
+import { motion } from "framer-motion";
 
 const highlights = [
-  "3+ years professional experience",
-  "5+ years web development",
-  "Startup collaboration",
-  "Performance and accessibility focused",
+  "5+ years professional experience",
+  "Next.js · React · TypeScript · .NET",
+  "Startup & remote teams",
+  "Accessibility & performance",
 ];
 
 const ProfessionalSummary = () => {
   return (
-    <div id="about" className="max-w-5xl text-white mx-auto px-1 md:px-8 pb-28 relative section-glow">
-      <Title
-        number="00 — About"
-        text="Professional Summary"
-        className="flex flex-col items-center mt-8 md:mt-16 justify-center"
-      />
-
-      <div className="pt-10 md:pt-14">
-        <div className="glass-card p-6 md:p-10 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-48 h-48 bg-green-500/5 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute bottom-0 left-0 w-40 h-40 bg-indigo-500/5 rounded-full blur-3xl pointer-events-none" />
-
-          <p className="text-sm md:text-lg text-gray-300 leading-relaxed relative z-10">
-            I am a frontend developer with 3+ years of professional experience
-            (5+ years overall in web development), specializing in building
-            responsive and performant web applications using Next.js, React,
-            and TypeScript. Skilled in collaborating within startup
-            environments, implementing clean UI systems, and managing
-            production-ready projects from concept to deployment. Passionate
-            about scalable design, accessibility, and seamless user experience.
+    <SectionStage id="about" variant="prologue" bleed>
+      <div className="flex flex-col gap-8 lg:grid lg:grid-cols-12 lg:gap-10 lg:items-center">
+        <motion.div
+          className="lg:col-span-7"
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+        >
+          <ChapterHeader
+            chapter="01"
+            title="Origin Story"
+            subtitle="Background, education, and what I care about when building software."
+          />
+          <p className="card-body-copy max-w-2xl -mt-4">
+            I&apos;m a frontend-focused full stack developer with 5+ years of experience.
+            I specialize in Next.js, React, TypeScript, C#, and .NET — shipping with small
+            teams from prototype to production, with attention to accessibility and
+            performance.
           </p>
-
-          <div className="mt-8 pt-6 border-t border-white/10 relative z-10">
-            <h3 className="text-sm md:text-base font-semibold text-white">Education</h3>
-            <p className="mt-2 text-sm md:text-base text-gray-400 leading-relaxed">
-              B.Sc. Computer Science — University of Benin, Nigeria
-              <br />
-              2nd Class Upper | Graduated: December 2023
-            </p>
-          </div>
-
-          <div className="mt-6 relative z-10">
-            <h3 className="text-sm md:text-base font-semibold text-white">Certifications</h3>
-            <p className="mt-2 text-sm md:text-base text-gray-400 leading-relaxed">
-              Pearson IT Specialist — Nuyew Tech Academy (Wales, UK)
-            </p>
-            <ul className="mt-2 space-y-1">
-              {[
-                "HTML5 Application Development",
-                "HTML & CSS",
-                "JavaScript",
-                "Python",
-              ].map((cert) => (
-                <li key={cert} className="text-sm text-gray-400 flex items-start gap-2">
-                  <span className="text-green-500 mt-1 shrink-0">▸</span>
-                  {cert}
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-8 relative z-10">
-            {highlights.map((item) => (
-              <div
-                key={item}
-                className="text-center p-3 rounded-xl bg-white/[0.03] border border-white/[0.06]"
+          <p className="mt-4 font-mono text-xs uppercase tracking-wide text-accent">
+            B.Sc. Computer Science · University of Benin · Pearson IT Specialist
+          </p>
+          <div className="flex flex-wrap gap-2 mt-6">
+            {highlights.map((tag) => (
+              <span
+                key={tag}
+                className="text-[10px] font-mono px-2.5 py-1 rounded-sm border border-border bg-black/20"
               >
-                <p className="text-xs md:text-sm text-gray-400">{item}</p>
-              </div>
+                {tag}
+              </span>
             ))}
           </div>
-        </div>
+          <motion.div
+            className="mt-8 space-y-4 max-w-2xl border-l-2 border-accent/40 pl-4"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            <p className="card-body-copy text-sm text-foreground/80">
+              <span className="font-mono text-[10px] uppercase text-accent block mb-1">
+                Focus
+              </span>
+              Dashboards, marketing sites, WordPress, Paystack flows, and .NET-backed APIs
+              when the product needs them.
+            </p>
+            <p className="card-body-copy text-sm text-foreground/80">
+              <span className="font-mono text-[10px] uppercase text-accent block mb-1">
+                Availability
+              </span>
+              Open to remote roles and contracts worldwide.
+            </p>
+          </motion.div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <GameButton href="#experience" variant="secondary">
+              Quest log →
+            </GameButton>
+            <GameButton href="https://www.linkedin.com/in/osazelove" external>
+              LinkedIn ↗
+            </GameButton>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="lg:col-span-5 w-full"
+          initial={{ opacity: 0, x: 24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true, margin: "-10%" }}
+        >
+          <SceneSpotlightCard
+            src={SCENE_STUDY_GIF_SRC}
+            label="Leveling up"
+            badge="Chapter 01"
+            accent="gold"
+          />
+        </motion.div>
       </div>
-    </div>
+    </SectionStage>
   );
 };
 

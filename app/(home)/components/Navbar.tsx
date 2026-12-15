@@ -1,77 +1,81 @@
-import { cn } from "@/lib/utils";
-import Link from "next/link";
-import { SiGithub, SiLinkedin, SiGmail } from "react-icons/si";
+"use client";
 
-const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#experience", label: "Experience" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
+import { chapters } from "@/lib/journey-data";
+import { cn } from "@/lib/utils";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import { SiGithub, SiGmail, SiLinkedin } from "react-icons/si";
+
+const socials = [
+  {
+    link: "https://www.linkedin.com/in/love-osaze-omobude-bab8a71a4",
+    label: "LinkedIn",
+    icon: SiLinkedin,
+  },
+  {
+    link: "https://github.com/Osaze-love",
+    label: "Github",
+    icon: SiGithub,
+  },
+  {
+    link: "mailto:loveomobude23@gmail.com",
+    label: "Gmail",
+    icon: SiGmail,
+  },
 ];
 
 const Navbar = ({ className }: { className?: string }) => {
-  const socials = [
-    {
-      link: "https://www.linkedin.com/in/love-osaze-omobude-bab8a71a4",
-      label: "LinkedIn",
-      icon: SiLinkedin,
-    },
-    {
-      link: "https://github.com/Osaze-love",
-      label: "Github",
-      icon: SiGithub,
-    },
-    {
-      link: "mailto:loveomobude23@gmail.com",
-      label: "Gmail",
-      icon: SiGmail,
-    },
-  ];
+  const navChapters = chapters.filter((c) =>
+    ["about", "experience", "skills", "projects-intro", "credits"].includes(c.id)
+  );
 
   return (
-    <nav
+    <motion.nav
+      initial={{ opacity: 0, y: -12 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5 }}
       className={cn(
-        "py-6 md:py-10 flex flex-col sm:flex-row justify-between items-center gap-5 animate-move-down",
+        "anime-nav mb-6 md:mb-8 flex flex-col sm:flex-row justify-between items-center gap-4 font-sans text-xs uppercase tracking-wider",
         className
       )}
     >
       <Link
         href="#home"
-        className="text-xl md:text-2xl text-white font-display font-bold hover:text-green-400 transition-colors tracking-tight"
+        className="nav-brand text-xl md:text-2xl font-sans font-bold hover:text-primary transition-colors"
       >
-        Osaze<span className="text-green-500">Love</span>
+        <span className="text-primary">▶</span> Love
+        <span className="text-accent">osaze</span>
       </Link>
 
-      <div className="hidden md:flex items-center gap-6">
-        {navLinks.map((link) => (
+      <div className="hidden lg:flex items-center gap-5">
+        {navChapters.map((ch) => (
           <a
-            key={link.href}
-            href={link.href}
-            className="text-sm text-gray-400 hover:text-white transition-colors relative group"
+            key={ch.id}
+            href={`#${ch.id}`}
+            className="nav-chapter-link transition-colors font-sans font-medium normal-case text-sm"
           >
-            {link.label}
-            <span className="absolute -bottom-1 left-0 w-0 h-px bg-green-500 group-hover:w-full transition-all duration-300" />
+            Ch.{ch.num}
           </a>
         ))}
       </div>
 
-      <div className="flex items-center gap-5 text-white">
-        {socials.map((social, index) => {
+      <div className="flex items-center gap-3">
+        {socials.map((social) => {
           const Icon = social.icon;
           return (
             <Link
               href={social.link}
-              key={index}
+              key={social.label}
               aria-label={social.label}
               target="_blank"
-              className="p-2 rounded-lg border border-white/5 hover:border-green-500/30 hover:bg-green-500/5 transition-all"
+              className="nav-social-icon p-2 rounded-lg border border-border hover:border-primary/40 transition-all"
             >
-              <Icon className="w-4 h-4 md:w-5 md:h-5" />
+              <Icon className="w-4 h-4 shrink-0" aria-hidden />
             </Link>
           );
         })}
       </div>
-    </nav>
+    </motion.nav>
   );
 };
 

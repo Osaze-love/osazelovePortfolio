@@ -1,82 +1,107 @@
-import { MovingBorderBtn } from "@/components/ui/moving-border";
+"use client";
 
-const stats = [
-  { value: "3+", label: "Years exp." },
-  { value: "8+", label: "Roles" },
-  { value: "10+", label: "Projects" },
+import { AnimeWindow } from "@/components/journey/AnimeWindow";
+import { GameButton } from "@/components/journey/GameButton";
+import { PlayerAvatar } from "@/components/journey/PlayerAvatar";
+import { ParallaxHero } from "@/components/journey/ParallaxHero";
+import { TiltCard } from "@/components/journey/TiltCard";
+import { motion } from "framer-motion";
+
+const playerStats = [
+  { label: "HP", name: "Experience", value: "5+", fill: 88 },
+  { label: "MP", name: "Stack depth", value: "Full", fill: 92 },
+  { label: "STR", name: "Projects", value: "10+", fill: 85 },
+  { label: "LUK", name: "Teams", value: "8+", fill: 78 },
 ];
 
 const HeroSection = () => {
   return (
-    <div
-      id="home"
-      className="min-h-[75vh] overflow-hidden flex flex-col-reverse gap-14 lg:gap-0 lg:flex-row items-center justify-between animate-move-up relative"
+    <motion.div
+      className="flex flex-col justify-center relative"
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
     >
-      <div className="absolute top-1/4 -left-32 w-64 h-64 bg-green-500/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-72 h-72 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
+      <ParallaxHero>
+        <div className="flex flex-col lg:flex-row gap-8 lg:gap-12 xl:gap-14 items-stretch lg:items-center">
+          <div className="w-full lg:flex-[1.05] min-w-0">
+            <TiltCard>
+              <AnimeWindow title="Character Profile" bodyClassName="p-6 md:p-8 lg:p-10">
+                <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }}>
+                  <p className="font-sans text-xs text-accent tracking-[0.25em] uppercase font-medium mb-3">
+                    Press start
+                  </p>
 
-      <div className="space-y-8 text-white text-center lg:text-left relative z-10">
-        <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-green-500/30 bg-green-500/5 text-green-400 text-xs md:text-sm font-medium">
-          <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          Available for opportunities
-        </div>
+                  <h1 className="text-3xl sm:text-4xl md:text-5xl xl:text-[3rem] font-display font-bold leading-tight">
+                    <span className="text-foreground/90">The journey of</span>
+                    <br />
+                    <span className="text-neon">Love osaze</span>
+                  </h1>
 
-        <h1 className="text-3xl md:text-5xl lg:text-6xl font-extrabold leading-[1.2] md:leading-[1.2] py-2">
-          Nice to meet you 👋
-          <br />
-          <span className="text-gradient inline-block mt-3 md:mt-5">
-            I&apos;m Osaze Love.
-          </span>
-        </h1>
+                  <div className="mt-5 game-card-inner !p-4 max-w-xl">
+                    <p className="card-body-copy">
+                      Frontend-focused full stack engineer — Next.js, React, TypeScript,
+                      C#, .NET. MVP → production, with clean UI and solid teamwork.
+                    </p>
+                  </div>
 
-        <p className="md:max-w-md text-sm md:text-lg text-gray-400 leading-relaxed">
-          Frontend focused full stack engineer crafting modern, interactive web experiences —
-          from MVP-ready products to polished dashboards and WordPress builds.
-        </p>
+                  <div className="mt-7 space-y-3 max-w-md">
+                    {playerStats.map((stat, i) => (
+                      <motion.div
+                        key={stat.label}
+                        initial={{ opacity: 0, x: -12 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: 0.15 + i * 0.06 }}
+                      >
+                        <div className="flex justify-between font-mono text-xs mb-1">
+                          <span className="text-primary font-bold">{stat.label}</span>
+                          <span className="text-foreground/75">
+                            {stat.name} ·{" "}
+                            <span className="text-accent font-semibold">{stat.value}</span>
+                          </span>
+                        </div>
+                        <div className="rpg-stat-bar h-2.5">
+                          <motion.div
+                            className="rpg-stat-fill"
+                            initial={{ width: 0 }}
+                            animate={{ width: `${stat.fill}%` }}
+                            transition={{ duration: 0.9, delay: 0.3 + i * 0.08 }}
+                          />
+                        </div>
+                      </motion.div>
+                    ))}
+                  </div>
 
-        <div className="flex flex-wrap gap-6 justify-center lg:justify-start pt-2">
-          {stats.map((stat) => (
-            <div key={stat.label} className="text-center lg:text-left">
-              <div className="text-2xl md:text-3xl font-bold text-gradient">
-                {stat.value}
-              </div>
-              <div className="text-xs md:text-sm text-gray-500">{stat.label}</div>
+                  <div className="mt-8 flex flex-wrap gap-4">
+                    <GameButton href="#about">Begin journey</GameButton>
+                    <GameButton href="/Lovecv.pdf" variant="secondary" external>
+                      Save file (CV)
+                    </GameButton>
+                  </div>
+                </motion.div>
+              </AnimeWindow>
+            </TiltCard>
+          </div>
+
+          <motion.div
+            className="w-full lg:flex-1 flex flex-col items-center lg:items-end shrink-0"
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.05 }}
+          >
+            <div className="w-full max-w-[min(100%,26rem)] sm:max-w-xl md:max-w-2xl lg:max-w-[28rem] xl:max-w-3xl">
+              <PlayerAvatar />
             </div>
-          ))}
+            <p className="mt-4 text-center lg:text-right text-sm text-foreground/75 max-w-md font-medium">
+              Scroll normally — the path moves with you.
+            </p>
+          </motion.div>
         </div>
 
-        <div className="flex flex-wrap gap-4 justify-center lg:justify-start pt-2">
-          <MovingBorderBtn
-            borderRadius="0.5rem"
-            className="px-4 md:px-6 py-2 md:py-3 font-semibold"
-          >
-            <a href="/Lovecv.pdf" target="_blank" rel="noopener noreferrer">
-              📢 View CV
-            </a>
-          </MovingBorderBtn>
-          <a
-            href="#experience"
-            className="px-4 md:px-6 py-2 md:py-3 rounded-lg border border-white/10 text-sm md:text-base text-gray-300 hover:border-green-500/50 hover:text-white transition-all"
-          >
-            See my work ↓
-          </a>
-        </div>
-      </div>
-
-      <div className="relative z-10">
-        <div className="w-72 h-72 md:w-80 md:h-80 space-y-3 -rotate-[20deg] relative">
-          <div className="flex gap-3 translate-x-8">
-            <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-700 shadow-lg shadow-green-500/20" />
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-indigo-500 to-violet-700 shadow-lg shadow-indigo-500/20" />
-          </div>
-          <div className="flex gap-3 -translate-x-8">
-            <div className="w-24 h-24 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-700 shadow-lg shadow-indigo-500/20" />
-            <div className="w-24 h-24 rounded-full bg-gradient-to-br from-green-500 to-emerald-700 shadow-lg shadow-green-500/20" />
-          </div>
-          <div className="glow absolute top-[40%] right-1/2 -z-10" />
-        </div>
-      </div>
-    </div>
+        <p className="mt-8 text-sm text-muted-foreground text-center lg:text-left font-mono tracking-wide">
+          → Scroll through About · Quests · Skills · Work · Contact
+        </p>
+      </ParallaxHero>
+    </motion.div>
   );
 };
 
